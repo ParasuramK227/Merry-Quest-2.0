@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MerryQuest2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="Snowfall.js"></script>
+</head>
+
+<body>
+  <!-- Snowfall effect -->
+  <div class="snowfall">
+    <div class="snow-layer snow-back"></div>
+    <div class="snow-layer snow-middle"></div>
+    <div class="snow-layer snow-front"></div>
+  </div>
+  <header id="header">
+    <!-- Left: Both logos paired side-by-side -->
+    <div class="brand-group">
+      <a href="index.html" class="logo-link">
+        <img src="./Images&Icons/MerryQuest_Logo_Dark.png" alt="Merry Quest Logo" class="logo">
+      </a>
+
+      <!-- Subtle vertical divider between the two logos -->
+      <span class="logo-divider"></span>
+
+      <!-- Replace ClubLogo.png with your exact club logo filename -->
+      <img src="./Images&Icons/club-logo.ico" alt="Club Logo" class="club-logo">
+    </div>
+
+    
+  </header>
+  <audio id="bg-music" loop preload="auto">
+  <source src="./Images&Icons/christmas_music_bg.mp3" type="audio/mpeg">
+</audio>
+  <main class="hero-section">
+    <div class="components">
+      <button type="button" class="side-icon-btn" id="daycounter-btn" title="Day Counter">
+        <img src="./Images&Icons/DayCounterButton.png" alt="Day Counter">
+      </button>
+
+      <button type="button" class="side-icon-btn" id="rulebook-btn" title="Rulebook">
+        <img src="./Images&Icons/RuleBookButton.png" alt="Rulebook">
+      </button>
+
+      <button type="button" class="side-icon-btn" id="announcement-btn" title="Announcements">
+        <img src="./Images&Icons/AnnouncementsButton.png" alt="Announcements">
+      </button>
+      <button type="button" id="music-toggle-btn" class="music-btn" title="Toggle Christmas Music">
+    🔇 Music Off
+  </button>
+  <audio id="bg-music" loop preload="auto">
+  <source src="./Images&Icons/christmas_music_bg.mp3" type="audio/mpeg">
+</audio>
+    </div>
+    <div id="daycounter-panel" class="daycounter-bg-container hidden">
+  
+  <!-- Top Half: Light Parchment Area -->
+  <div class="day-top">
+    <span id="day-label">Day 1</span>
+  </div>
+
+  <!-- Bottom Half: Wooden Countdown Area -->
+  <div class="day-bottom">
+    <p class="countdown-caption">Countdown to contest</p>
+    <div class="timer-boxes">
+      <div class="time-box" id="cd-hours">00</div>
+      <div class="time-box" id="cd-mins">00</div>
+      <div class="time-box" id="cd-secs">00</div>
+    </div>
+  </div>
+    </div>
+    <div class="center-stage">
+
+      <!-- Wrapper that keeps tree + 18 bulbs locked together -->
+      <div class="tree-wrapper">
+        <img id="christmas-tree" src="./Images&Icons/daytree.png" alt="Christmas Tree" class="hero-tree">
+
+        <!-- 18 Bulbs positioned by % coordinates matching your Figma screenshot -->
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-1" style="top: 15%; left: 45%;" alt="Bulb 1">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-2" style="top: 23%; left: 51%;" alt="Bulb 2">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-3" style="top: 32%; left: 42%;" alt="Bulb 3">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-4" style="top: 37%; left: 58%;" alt="Bulb 4">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-5" style="top: 45%; left: 36%;" alt="Bulb 5">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-6" style="top: 50%; left: 50%;" alt="Bulb 6">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-7" style="top: 53%; left: 61%;" alt="Bulb 7">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-8" style="top: 61%; left: 55%;" alt="Bulb 8">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-9" style="top: 63%; left: 32%;" alt="Bulb 9">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-10" style="top: 66%; left: 43%;"
+          alt="Bulb 10">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-11" style="top: 68%; left: 60%;"
+          alt="Bulb 11">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-12" style="top: 76%; left: 25%;"
+          alt="Bulb 12">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-13" style="top: 77%; left: 37%;"
+          alt="Bulb 13">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-14" style="top: 79%; left: 48%;"
+          alt="Bulb 14">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-15" style="top: 78%; left: 65%;"
+          alt="Bulb 15">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-16" style="top: 78%; left: 76%;"
+          alt="Bulb 16">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-17" style="top: 41%; left: 48%;"
+          alt="Bulb 17">
+        <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-18" style="top: 56%; left: 41%;"
+          alt="Bulb 18">
+      </div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSc0wTDilq2zJzQlpjxohRZMTuvcF3puS2LidiQ5sWrSW7Fw3Q/viewform" target="_blank" rel="noopener noreferrer" class="register-link">
+        <div class="register-btn" class="henny-penny-regular">
+          Register Team
+        </div>
+      </a>
+    </div>
+  </main>
+  <div id="announcement-modal" class="modal-overlay hidden">
+    <div class="announcment-bg-container">
+
+      <!-- Close Button -->
+      <button type="button" id="close-announcement" class="close-board-btn" title="Close">✕</button>
+
+      <!-- Header Title -->
+      <h2 class="board-title">ANNOUNCEMENTS</h2>
+
+      <!-- Scrollable Announcement Content -->
+      <div class="board-content">
+        <div class="announcement-item">
+          <p class="announcement-title">Team Formation Constraints</p>
+          <p class="announcement-text">&nbsp;&nbsp;
+            1. Each team must consist of exactly 4 members.<br>&nbsp;&nbsp;
+            2.All team members must not belong to the same academic year. At least one member must be from 4th, 5th or
+            6th Year.<br>&nbsp;&nbsp;
+            3. Feel free to use QOF to find teammates and form your team!</br>&nbsp;&nbsp;
+            Have queries? Tag Leads4.0 on QOF, and we'll be happy to help!
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- Rulebook Popup Modal -->
+<div id="rulebook-modal" class="modal-overlay hidden">
+  <div class="rulebook-bg-container">
+    
+    <!-- Custom Close Icon Image -->
+    <button type="button" id="close-rulebook" class="rulebook-close-btn" title="Close">
+      <img src="./Images&Icons/RuleBook_CloseIcon.png" alt="Close Rulebook">
+    </button>
+
+    <!-- Title -->
+    <h2 class="rulebook-title">RULEBOOK</h2>
+
+    <!-- Rules List -->
+    <div class="rulebook-content">
+      &nbsp;&nbsp;
+      To be reaveled soon...
+       <!-- <ul class="rules-list">
+        <li>Each day of the contest a bulb in the tree is unlocked by the organizers.</li>
+        <li>Teams must compete to solve the questions imposed within the mentioned timeframe of the day.</li>
+        <li>Only the registered Mail ID from a team will be considered for evaluation.</li>
+        <li>Teams are requested to collaborate with their teammates to solve the tasks each day.</li>
+        <li>Teams with the most number of bulbs will win the contest.</li>
+      </ul>  -->
+
+      <p class="rulebook-signature">-Coders Forum Team</p>
+    </div>
+
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

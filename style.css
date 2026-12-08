@@ -1,0 +1,696 @@
+
+@font-face {
+  font-family: "Minecraft"; 
+  src: url("./Minecraft.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+/* Snowfall container */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Common snow layer */
+.snow-layer {
+  position: absolute;
+  inset: -100% 0 0 0;
+  width: 100%;
+  height: 300%;
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+/* Small distant snowflakes */
+.snow-back {
+  opacity: 0.45;
+  background-image:
+    radial-gradient(1.5px 1.5px at 40px 60px, white 99%, transparent),
+    radial-gradient(1.5px 1.5px at 120px 150px, white 99%, transparent),
+    radial-gradient(1.5px 1.5px at 200px 250px, white 99%, transparent),
+    radial-gradient(1.5px 1.5px at 300px 100px, white 99%, transparent);
+  background-size: 350px 350px;
+  animation: snowfall 18s linear infinite;
+}
+
+/* Medium snowflakes */
+.snow-middle {
+  opacity: 0.65;
+  background-image:
+    radial-gradient(2.5px 2.5px at 50px 80px, white 99%, transparent),
+    radial-gradient(2.5px 2.5px at 180px 200px, white 99%, transparent),
+    radial-gradient(2.5px 2.5px at 280px 120px, white 99%, transparent);
+  background-size: 400px 400px;
+  animation: snowfall 12s linear infinite;
+}
+
+/* Larger foreground snowflakes */
+.snow-front {
+  opacity: 0.8;
+  background-image:
+    radial-gradient(1px 1px at 100px 100px, white 99%, transparent),
+    radial-gradient(1px 1px at 250px 300px, white 99%, transparent);
+  background-size: 500px 500px;
+  animation: snowfall 8s linear infinite;
+}
+
+/* Falling animation */
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -33.33%, 0);
+  }
+
+  to {
+    transform: translate3d(30px, 0, 0);
+  }
+}
+
+/*Logo Placment*/
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height: 8rem;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+
+}
+
+/* Groups Merry Quest logo + divider + Club logo on the left */
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem; /* Space between the logos and the divider */
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 7rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-divider {
+  width: 1.5px;
+  height: 34px;
+  background-color: rgba(48, 182, 148, 0.4);
+  border-radius: 2px;
+}
+
+.club-logo {
+  height: 6.5rem;       
+  width: auto;
+  object-fit: contain;
+}
+/* Mobile layout for screens 450px wide or smaller */
+@media (max-width: 450px) {
+  #header {
+    height: auto;         
+    padding: 0.5rem 1rem;
+  }
+
+  .brand-group {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .logo {
+    height: 6rem;
+    width: auto;
+  }
+
+  .logo-divider {
+    width: 45px;
+    height: 1.5px;
+  }
+
+  .club-logo {
+    height: 5rem;
+    width: auto;
+  }
+
+  .hero-tree {
+    height: 43vh;
+    max-height: 20rem;
+  }
+}
+
+
+/*Body Style*/
+body {
+ margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Prevents all scrolling */
+  background-color: rgb(10, 38, 31);
+  background-size: cover; 
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+}
+
+body.day-bg {
+  background-image: url("./Images&Icons/MainBG_Day.png");
+}
+
+body.night-bg {
+  background-image: url("./Images&Icons/MainBG_Night.png");
+}
+
+.music-btn {
+  background-color: rgba(26, 17, 5, 0.75);
+  color: #fef3c7;
+  border: 2px solid #d4af37;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-family: "Minecraft", monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.music-btn:hover {
+  background-color: rgba(48, 32, 10, 0.9);
+  transform: scale(1.05);
+}
+
+@media (max-width: 450px) {
+  .music-btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* Full-screen centered stage below your sticky header */
+.hero-section {
+  height: calc(100vh - 5rem); /* Fixed height instead of min-height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.components {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  z-index: 500;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.side-icon-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.side-icon-btn img {
+  width: clamp(48px, 4.5vw, 62px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+.side-icon-btn:hover {
+  transform: scale(1.1) translateX(-3px);
+  filter: brightness(1.1);
+}
+
+.side-icon-btn:active {
+  transform: scale(0.96);
+}
+.daycounter-bg-container {
+  position: absolute;
+  top: 1.2rem;
+  right: calc(1.5rem + clamp(48px, 4.5vw, 62px) + 0.8rem);
+  z-index: 600;
+
+  background-image: url("./Images&Icons/DayCounter_BGimage.png");
+  background-size: contain;      /* Preserves exact original pixel sharpness without stretching */
+  background-repeat: no-repeat;
+  background-position: center;
+
+  /* Exact original image dimensions (500 x 472) */
+  width: 500px;
+  height: 472px;
+  box-sizing: border-box;
+  padding: 58px 56px 64px 56px; /* Exact wooden border thickness in pixels */
+
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+  animation: popIn 0.2s ease-out;
+}
+
+.daycounter-bg-container.hidden {
+  display: none;
+}
+
+/* Top Half: Centered inside the 500x472 cream box */
+.day-top {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Minecraft", monospace;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #1a1105;
+  white-space: nowrap;
+}
+
+/* Bottom Half: Centered inside the 500x472 tan box */
+.day-bottom {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.countdown-caption {
+  margin: 0;
+  font-family: "Minecraft", monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a1105;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.timer-boxes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.time-box {
+  background-color: #261b12;
+  border: 3px solid #120c07;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: "Minecraft", monospace;
+  font-size: 1.85rem;
+  font-weight: 700;
+  padding: 0.65rem 0.9rem;
+  min-width: 2.3ch;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Proportional fallback only when screen width is narrower than 540px (e.g., 416px phone) */
+@media (max-width: 540px) {
+  .daycounter-bg-container {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: 310px;
+    height: auto;
+    aspect-ratio: 500 / 472;
+    padding: 12% 11% 13% 11%;
+  }
+
+  .day-top {
+    font-size: 1.75rem;
+  }
+
+  .countdown-caption {
+    font-size: 0.85rem;
+  }
+
+  .time-box {
+    font-size: 1.3rem;
+    padding: 0.45rem 0.6rem;
+  }
+}
+/* Rulebook Parchment Scroll Container */
+.rulebook-bg-container {
+  position: relative;
+  background-image: url("./Images&Icons/RuleBook_BGimage.png");
+  background-size: contain;        /* Never stretches or distorts the parchment image */
+  background-repeat: no-repeat;
+  background-position: center;
+
+  /* Matches natural parchment proportions from your Figma reference */
+  width: 680px;
+  height: 490px;
+  max-width: 94vw;                 /* Shrinks proportionally only if screen is narrower than 680px */
+  aspect-ratio: 680 / 490;
+  box-sizing: border-box;
+  padding: 46px 64px 44px 56px;
+
+  display: flex;
+  flex-direction: column;
+  color: #1a1105;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65));
+  animation: popIn 0.25s ease-out;
+}
+
+/* Custom Close Icon Image Button (Top-Right of Scroll) */
+.rulebook-close-btn {
+  position: absolute;
+  top: 26px;
+  right: 40px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  z-index: 10;
+}
+
+.rulebook-close-btn img {
+  width: 44px;   /* Keeps your RuleBook_CloseIcon.png crisp and unstretched */
+  height: auto;
+  display: block;
+}
+
+.rulebook-close-btn:hover {
+  transform: scale(1.12);
+  filter: brightness(1.1);
+}
+
+/* "RULEBOOK" Heading */
+.rulebook-title {
+  margin: 0 0 1.3rem 0;
+  text-align: center;
+  font-family: "Minecraft", monospace;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #1a1105;
+}
+
+/* Scrollable Inner Text Area */
+.rulebook-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  font-family: "Minecraft", monospace;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: #1a1105;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Custom Candy-Cane Style List Items */
+.rules-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.rules-list li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+/* Candy-cane hook bullet matching your Figma mockup */
+.rules-list li::before {
+  content: "🍬"; /* Or replace with background-image: url("./Images&Icons/CandyCaneIcon.png") if exported */
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.95rem;
+  filter: sepia(1) saturate(3) hue-rotate(-35deg) brightness(0.45); /* Dark brown-gold ink tint */
+}
+
+/* Right-aligned "-Coders Forum Team" signature */
+.rulebook-signature {
+  margin: 1rem 0 0 0;
+  text-align: right;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #1a1105;
+}
+
+/* Responsive adjustment for small phones (450px and below) */
+@media (max-width: 500px) {
+  .rulebook-bg-container {
+    width: 94vw;
+    height: auto;
+    padding: 28px 26px 24px 24px;
+  }
+
+  .rulebook-close-btn {
+    top: 18px;
+    right: 38px;
+  }
+
+  .rulebook-close-btn img {
+    width: 32px;
+  }
+
+  .rulebook-title {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .rulebook-content {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .rules-list {
+    gap: 0.55rem;
+  }
+}
+
+
+/* Stacks the tree on top and the button directly underneath */
+.center-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Scales the tree proportionally like in your Figma frame */
+.hero-tree {
+  height: 70vh;            /* Decreased size: takes 55% of screen height (adjust 50vh–60vh as needed) */
+  max-height: 500px;       
+  width: auto;             
+  max-width: 85vw;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+}
+/* Wraps tightly around the exact dimensions of the tree image */
+.tree-wrapper {
+  position: relative;
+  display: inline-block;
+  line-height: 0; /* Removes tiny bottom image gap */
+}
+
+/* Each bulb scales proportionally to the tree width */
+.bulb {
+  position: absolute;
+  width: 9.5%;             /* Proportional to tree width (~26px on a 350px tree) */
+  height: auto;
+  transform: translate(-50%, -50%); /* Centers each bulb right on its top/left coordinate */
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  z-index: 10;
+}
+
+.bulb:hover {
+  transform: translate(-50%, -50%) scale(1.25);
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.85));
+}
+/* Full-screen dimmed backdrop that centers the wooden board */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(5, 20, 16, 0.65); /* Dark pine tint behind the popup */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  z-index: 2000; /* Sits above header, tree, and side buttons */
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+/* Hides modal cleanly until clicked */
+.modal-overlay.hidden {
+  display: none;
+}
+
+/* Wooden Parchment Board Container */
+.announcment-bg-container {
+  position: relative;
+  /* Replace with your exact wooden board filename in Images&Icons */
+  background-image: url("./Images&Icons/AnnouncementsContainer_BGimg.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  /* Adapts smoothly from mobile phones up to desktop monitors */
+  width: min(620px, 92vw);
+  height: min(440px, 75vh);
+  box-sizing: border-box;
+
+  /* Inner padding keeps text safely inside the wooden border & holly leaves */
+  padding: clamp(2.4rem, 5vh, 3.4rem) clamp(2rem, 5vw, 3.8rem);
+
+  display: flex;
+  flex-direction: column;
+  color: #1e1307; /* Dark ink matching your Figma mockup */
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65));
+  animation: popIn 0.25s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Close (X) Button inside top-right corner of the wooden frame */
+.close-board-btn {
+  position: absolute;
+  top: 12%;
+  right: 8%;
+  background-color: #7c2d12;
+  color: #fef3c7;
+  border: 2px solid #3b1708;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.close-board-btn:hover {
+  background-color: #991b1b;
+  transform: scale(1.1);
+}
+
+/* "ANNOUNCEMENTS" Heading */
+.board-title {
+  margin: 0 0 1.2rem 0;
+  text-align: center;
+  font-family: "Minecraft";
+  font-weight: regular;
+  font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+  letter-spacing: 2px;
+  color: #1a1105;
+}
+
+.board-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  font-family: "Minecraft";
+  font-weight: 650;
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  line-height: 1.6;
+  color: #1a1105;
+}
+
+.announcement-title {
+  margin: 0 0 0.6rem 0;
+  font-weight: 1000;
+  text-decoration: underline;
+  color: #1a1105;
+}
+
+.announcement-text {
+  margin: 0;
+}
+
+
+/*Register Noe Button Design*/
+/* Removes default blue link underline */
+.register-link {
+  text-decoration: none;
+  margin-top: -10px; /* Tucks neatly right beneath the tree trunk */
+  z-index: 20;
+  display: inline-block;
+}
+
+/* Styled div with EnterContestButton as background */
+.register-btn {
+  background-image: url("./Images&Icons/EnterContestButton_BGimage.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  /* Proportional sizing matching your Figma button */
+  width: clamp(230px, 24vw, 320px);
+  height: clamp(54px, 7vh, 72px);
+
+  /* Centers "Register Team" inside the wooden/gold frame */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Pixel font styling matching Figma */
+  font-family: "Minecraft";
+  font-size: clamp(0.95rem, 1.3vw, 1.25rem);
+  font-weight: 700;
+  color: #1a1105; /* Deep brown-black ink for high contrast on gold */
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.register-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+.register-btn:active {
+  transform: scale(0.98);
+}
+
