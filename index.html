@@ -7,12 +7,26 @@
   <title>MerryQuest2.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Pinyon+Script&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="Snowfall.js"></script>
 </head>
 
 <body>
+  <!-- Loading screen (covers the page on every load/reload) -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-label="Loading">
+    <img src="./Images&Icons/LoadingPageLogo.png" alt="Merry Quest" class="loading-logo">
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+    <p class="loading-text">Loading...</p>
+  </div>
+
+  <!-- Night sky (revealed only after dark) -->
+  <div class="night-sky" aria-hidden="true">
+    <div class="stars stars-far"></div>
+    <div class="stars stars-near"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star shooting-star--2"></div>
+  </div>
+
   <!-- Snowfall effect -->
   <div class="snowfall">
     <div class="snow-layer snow-back"></div>
@@ -30,7 +44,9 @@
       <span class="logo-divider"></span>
 
       <!-- Replace ClubLogo.png with your exact club logo filename -->
-      <img src="./Images&Icons/club-logo.ico" alt="Club Logo" class="club-logo">
+      <a href="https://codersforum.netlify.app/" class="logo-link" target="_blank" rel="noopener noreferrer" title="Coders Forum">
+        <img src="./Images&Icons/club-logo.ico" alt="Coders Forum Logo" class="club-logo">
+      </a>
     </div>
 
     
@@ -40,12 +56,12 @@
 </audio>
   <main class="hero-section">
     <div class="components">
-      <button type="button" class="side-icon-btn" id="daycounter-btn" title="Day Counter">
+      <button type="button" class="side-icon-btn" id="daycounter-btn" title="Day Counter — available when the contest starts" disabled>
         <img src="./Images&Icons/DayCounterButton.png" alt="Day Counter">
       </button>
 
       <button type="button" class="side-icon-btn" id="rulebook-btn" title="Rulebook">
-        <img src="./Images&Icons/RuleBookButton.png" alt="Rulebook">
+        <img src="./Images&Icons/RulebookButton.png" alt="Rulebook">
       </button>
 
       <button type="button" class="side-icon-btn" id="announcement-btn" title="Announcements">
@@ -54,20 +70,17 @@
       <button type="button" id="music-toggle-btn" class="music-btn" title="Toggle Christmas Music">
     🔇 Music Off
   </button>
-  <audio id="bg-music" loop preload="auto">
-  <source src="./Images&Icons/christmas_music_bg.mp3" type="audio/mpeg">
-</audio>
     </div>
     <div id="daycounter-panel" class="daycounter-bg-container hidden">
   
   <!-- Top Half: Light Parchment Area -->
   <div class="day-top">
-    <span id="day-label">Day 1</span>
+    <span id="day-label">DAY 1</span>
   </div>
 
   <!-- Bottom Half: Wooden Countdown Area -->
   <div class="day-bottom">
-    <p class="countdown-caption">Countdown to contest</p>
+    <p class="countdown-caption">COUNTDOWN TO CONTEST</p>
     <div class="timer-boxes">
       <div class="time-box" id="cd-hours">00</div>
       <div class="time-box" id="cd-mins">00</div>
@@ -79,7 +92,7 @@
 
       <!-- Wrapper that keeps tree + 18 bulbs locked together -->
       <div class="tree-wrapper">
-        <img id="christmas-tree" src="./Images&Icons/daytree.png" alt="Christmas Tree" class="hero-tree">
+        <img id="christmas-tree" src="./Images&Icons/Day_TreeImage.png" alt="Christmas Tree" class="hero-tree">
 
         <!-- 18 Bulbs positioned by % coordinates matching your Figma screenshot -->
         <img src="./Images&Icons/Bulb_Inactive.png" class="bulb" id="bulb-1" style="top: 15%; left: 45%;" alt="Bulb 1">
@@ -112,7 +125,7 @@
       </div>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSc0wTDilq2zJzQlpjxohRZMTuvcF3puS2LidiQ5sWrSW7Fw3Q/viewform" target="_blank" rel="noopener noreferrer" class="register-link">
         <div class="register-btn" class="henny-penny-regular">
-          Register Team
+          REGISTER TEAM
         </div>
       </a>
     </div>
@@ -132,8 +145,7 @@
           <p class="announcement-title">Team Formation Constraints</p>
           <p class="announcement-text">&nbsp;&nbsp;
             1. Each team must consist of exactly 4 members.<br>&nbsp;&nbsp;
-            2.All team members must not belong to the same academic year. At least one member must be from 4th, 5th or
-            6th Year.<br>&nbsp;&nbsp;
+            2.All team members must not belong to the same academic year. At least one member must be a 4th year student or a graduate<br>&nbsp;&nbsp;
             3. Feel free to use QOF to find teammates and form your team!</br>&nbsp;&nbsp;
             Have queries? Tag Leads4.0 on QOF, and we'll be happy to help!
           </p>

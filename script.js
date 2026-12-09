@@ -12,7 +12,7 @@
     document.body.classList.remove("night-bg");
 
     if (treeImg) {
-      treeImg.src = "./Images&Icons/Day_TreeImage.png.";
+      treeImg.src = "./Images&Icons/Day_TreeImage.png";
     }
   } else {
     // Nighttime (6 PM - 6 AM)
@@ -36,7 +36,11 @@ const bgMusic = document.getElementById("bg-music");
 const musicToggleBtn = document.getElementById("music-toggle-btn");
 
 bgMusic.volume = 0.25; // Soft 25% background volume
+
+// Default state: music is OFF until the user clicks the music button
 let isPlaying = false;
+bgMusic.pause();
+musicToggleBtn.textContent = "🔇 Music Off";
 
 function toggleMusic() {
   if (isPlaying) {
@@ -57,17 +61,6 @@ function toggleMusic() {
 musicToggleBtn.addEventListener("click", (e) => {
   e.stopPropagation();
   toggleMusic();
-});
-
-// Start soft music automatically on the user's very first click anywhere on the page
-document.addEventListener("click", function startMusicOnce() {
-  if (!isPlaying) {
-    bgMusic.play().then(() => {
-      musicToggleBtn.textContent = "🎵 Music On";
-      isPlaying = true;
-    }).catch(() => {});
-  }
-  document.removeEventListener("click", startMusicOnce);
 });
 
 /*Announcment Button */
@@ -103,8 +96,14 @@ document.addEventListener("keydown", (event) => {
 const dayCounterBtn = document.getElementById("daycounter-btn");
 const dayCounterPanel = document.getElementById("daycounter-panel");
 
+// The Day Counter is locked until the contest starts.
+// Flip this to true (or remove the `disabled` attribute in index.html) to enable it.
+const DAYCOUNTER_ENABLED = false;
+dayCounterBtn.disabled = !DAYCOUNTER_ENABLED;
+
 // 1. Toggle panel open/close when clicking the Day Counter clock button
 dayCounterBtn.addEventListener("click", (e) => {
+  if (dayCounterBtn.disabled) return;
   e.stopPropagation(); // Prevents immediate closing
   dayCounterPanel.classList.toggle("hidden");
 });
@@ -119,7 +118,7 @@ document.addEventListener("click", (e) => {
 // 2. Countdown Controller (Set to null for 00:00:00 now; add a date string later!)
 // Example for later: const TARGET_CONTEST_TIME = "2026-12-14T10:00:00";
 const TARGET_CONTEST_TIME = null; 
-const CURRENT_DAY_TEXT = "Day 1"; // Easily change to "Day 2", "Day 3", etc.
+const CURRENT_DAY_TEXT = "DAY 1"; // Easily change to "DAY 2", "DAY 3", etc.
 
 document.getElementById("day-label").textContent = CURRENT_DAY_TEXT;
 
@@ -185,4 +184,43 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !rulebookModal.classList.contains("hidden")) {
     rulebookModal.classList.add("hidden");
   }
+});
+
+/* Loading Screen */
+const loadingScreen = document.getElementById("loading-screen");
+
+if (loadingScreen) {
+  const MIN_VISIBLE_MS = 1500; // Keep the loading screen visible for at least 1.5s
+  const FADE_MS = 450;         // Matches the CSS fade-out (0.4s) plus a small buffer
+  const startedAt = performance.now();
+  let hasHidden = false;
+
+  function hideLoadingScreen() {
+    if (hasHidden) return;
+    hasHidden = true;
+
+    loadingScreen.classList.add("hidden");
+    window.setTimeout(() => loadingScreen.remove(), FADE_MS);
+  }
+
+  function finishLoading() {
+    const elapsed = performance.now() - startedAt;
+    const remaining = Math.max(0, MIN_VISIBLE_MS - elapsed);
+    window.setTimeout(hideLoadingScreen, remaining);
+  }
+
+  // Hide once the page (images, music, etc.) has fully loaded
+  if (document.readyState === "complete") {
+    finishLoading();
+  } else {
+    window.addEventListener("load", finishLoading, { once: true });
+  }
+
+  // Safety net: never let the splash screen get stuck on screen
+  window.setTimeout(hideLoadingScreen, 5000);
+}
+
+/* Stagger the tree bulbs so they twinkle independently instead of in unison */
+document.querySelectorAll(".bulb").forEach((bulb, index) => {
+  bulb.style.animationDelay = `-${(index * 0.27).toFixed(2)}s`;
 });
