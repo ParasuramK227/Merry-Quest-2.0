@@ -1,26 +1,28 @@
 /*To update tree and bg acc to the time*/
-     
-     function updateDayNightTheme() {
+
+function updateDayNightTheme() {
   const currentHour = new Date().getHours(); // 0 to 23
   const isDaytime = currentHour >= 6 && currentHour < 18; // 6:00 AM to 5:59 PM
 
+  const frame = document.querySelector(".app-frame");
   const treeImg = document.getElementById("christmas-tree");
+  const themeTarget = frame || document.body;
 
   if (isDaytime) {
     // Daytime (6 AM - 6 PM)
-    document.body.classList.add("day-bg");
-    document.body.classList.remove("night-bg");
+    themeTarget.classList.add("day-bg");
+    themeTarget.classList.remove("night-bg");
 
     if (treeImg) {
       treeImg.src = "./Images&Icons/Day_TreeImage.png";
     }
   } else {
     // Nighttime (6 PM - 6 AM)
-    document.body.classList.add("night-bg");
-    document.body.classList.remove("day-bg");
+    themeTarget.classList.add("night-bg");
+    themeTarget.classList.remove("day-bg");
 
     if (treeImg) {
-      treeImg.src = "./Images&Icons/Night_TreeImage.png"; 
+      treeImg.src = "./Images&Icons/Night_TreeImage.png";
     }
   }
 }

@@ -12,7 +12,7 @@
 }
 /* Snowfall container */
 .snowfall {
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -158,24 +158,33 @@
 
 /*Body Style*/
 body {
- margin: 0;
-  padding: 0;
+  margin: 0;
+  padding: clamp(6px, 1vw, 10px);
   min-height: 100vh;
-  width: 100vw;
+  box-sizing: border-box;
   overflow-x: hidden; /* Prevents horizontal scrolling; vertical scrolls only if content overflows */
-  background-color: rgb(10, 38, 31);
-  background-size: cover; 
-  background-position: center;
-  background-repeat: no-repeat;
-  display: flex;
-  flex-direction: column;
+  background-color: #ffffff;
 }
 
-body.day-bg {
+/* Framed inner container that holds the entire site */
+.app-frame {
+  position: relative;
+  min-height: calc(100vh - (2 * clamp(6px, 1vw, 10px)));
+  border-radius: 24px;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(10, 38, 31);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.app-frame.day-bg {
   background-image: url("./Images&Icons/MainBG_Day.png");
 }
 
-body.night-bg {
+.app-frame.night-bg {
   background-image: url("./Images&Icons/MainBG_Night.png");
 }
 
@@ -555,7 +564,7 @@ body.night-bg {
 }
 /* Full-screen dimmed backdrop that centers the wooden board */
 .modal-overlay {
-  position: fixed;
+  position: absolute;
   inset: 0;
   background-color: rgba(5, 20, 16, 0.65); /* Dark pine tint behind the popup */
   backdrop-filter: blur(4px);
@@ -717,9 +726,9 @@ body.night-bg {
 }
 
 /* ===== Loading Screen ===== */
-/* Full-window white splash shown on every page load/reload */
+/* White splash shown on every page load/reload (inside the framed container) */
 .loading-screen {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 10000; /* Above snow (9999) and modals (2000) */
   background-color: #ffffff;
@@ -804,7 +813,7 @@ body.night-bg {
 
 /* ===== Ambient night sky ===== */
 .night-sky {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   display: none;
@@ -812,7 +821,7 @@ body.night-bg {
   pointer-events: none;
 }
 
-body.night-bg .night-sky {
+.app-frame.night-bg .night-sky {
   display: block;
 }
 
