@@ -20,6 +20,17 @@
     <p class="loading-text">Loading...</p>
   </div>
 
+  <!-- Event notification banner (shows on every load/reload) -->
+  <div id="event-banner" class="event-banner hidden" role="status" aria-live="polite">
+    <p class="event-banner-text">
+      <span class="event-banner-label">CURRENT EVENT :</span>
+      <span id="event-banner-message"></span>
+    </p>
+    <div class="event-banner-progress" aria-hidden="true">
+      <div class="event-banner-progress-fill" id="event-banner-progress-fill"></div>
+    </div>
+  </div>
+
   <!-- Night sky (revealed only after dark) -->
   <div class="night-sky" aria-hidden="true">
     <div class="stars stars-far"></div>
@@ -57,15 +68,18 @@
 </audio>
   <main class="hero-section">
     <div class="components">
-      <button type="button" class="side-icon-btn" id="daycounter-btn" title="Day Counter — available when the contest starts" disabled>
+      <button type="button" class="side-icon-btn" id="daycounter-btn" title="Day Counter">
+        <span class="notif-dot" id="daycounter-dot" aria-hidden="true"></span>
         <img src="./Images&Icons/DayCounterButton.png" alt="Day Counter">
       </button>
 
       <button type="button" class="side-icon-btn" id="rulebook-btn" title="Rulebook">
+        <span class="notif-dot" id="rulebook-dot" aria-hidden="true"></span>
         <img src="./Images&Icons/RulebookButton.png" alt="Rulebook">
       </button>
 
       <button type="button" class="side-icon-btn" id="announcement-btn" title="Announcements">
+        <span class="notif-dot" id="announcement-dot" aria-hidden="true"></span>
         <img src="./Images&Icons/AnnouncementsButton.png" alt="Announcements">
       </button>
       <button type="button" id="music-toggle-btn" class="music-btn" title="Toggle Christmas Music">
@@ -81,11 +95,20 @@
 
   <!-- Bottom Half: Wooden Countdown Area -->
   <div class="day-bottom">
-    <p class="countdown-caption">COUNTDOWN TO CONTEST</p>
+    <p class="countdown-caption" hidden>COUNTDOWN TO CONTEST</p>
     <div class="timer-boxes">
-      <div class="time-box" id="cd-hours">00</div>
-      <div class="time-box" id="cd-mins">00</div>
-      <div class="time-box" id="cd-secs">00</div>
+      <div class="time-unit">
+        <div class="time-box" id="cd-hours">00</div>
+        <span class="time-label">HOURS</span>
+      </div>
+      <div class="time-unit">
+        <div class="time-box" id="cd-mins">00</div>
+        <span class="time-label">MINS</span>
+      </div>
+      <div class="time-unit">
+        <div class="time-box" id="cd-secs">00</div>
+        <span class="time-label">SECS</span>
+      </div>
     </div>
   </div>
     </div>
@@ -169,15 +192,13 @@
 
     <!-- Rules List -->
     <div class="rulebook-content">
-      &nbsp;&nbsp;
-      To be revealed soon...
-       <!-- <ul class="rules-list">
-        <li>Each day of the contest a bulb in the tree is unlocked by the organizers.</li>
+      <ul class="rules-list">
+        <li>Each day of the contest a bulb in the tree is unlocked by the organizers and a task is assigned to the specific bulb.</li>
         <li>Teams must compete to solve the questions imposed within the mentioned timeframe of the day.</li>
-        <li>Only the registered Mail ID from a team will be considered for evaluation.</li>
+        <li>Only the registered Mail IDs from a team will be considered for evaluation.</li>
         <li>Teams are requested to collaborate with their teammates to solve the tasks each day.</li>
-        <li>Teams with the most number of bulbs will win the contest.</li>
-      </ul>  -->
+        <li>Teams with the most number of lit bulbs will win the contest.</li>
+      </ul>
 
       <p class="rulebook-signature">-Coders Forum Team</p>
     </div>

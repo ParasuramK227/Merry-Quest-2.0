@@ -65,6 +65,35 @@ musicToggleBtn.addEventListener("click", (e) => {
   toggleMusic();
 });
 
+/* Seen-state helpers for notification dots */
+function markSeen(key, dotEl) {
+  try {
+    localStorage.setItem(key, "1");
+  } catch (e) {
+    // Ignore storage errors (private mode/restricted storage)
+  }
+  if (dotEl) dotEl.classList.add("hidden");
+}
+
+function syncNotifDot(key, dotEl) {
+  if (!dotEl) return;
+  try {
+    if (localStorage.getItem(key) === "1") {
+      dotEl.classList.add("hidden");
+    }
+  } catch (e) {
+    // Ignore storage errors
+  }
+}
+
+const dayCounterDot = document.getElementById("daycounter-dot");
+const rulebookDot = document.getElementById("rulebook-dot");
+const announcementDot = document.getElementById("announcement-dot");
+
+syncNotifDot("mq_seen_daycounter", dayCounterDot);
+syncNotifDot("mq_seen_rulebook", rulebookDot);
+syncNotifDot("mq_seen_announcements", announcementDot);
+
 /*Announcment Button */
 const announcementBtn = document.getElementById("announcement-btn");
 const announcementModal = document.getElementById("announcement-modal");
@@ -73,6 +102,7 @@ const closeAnnouncementBtn = document.getElementById("close-announcement");
 // Open popup when bell/announcement button is clicked
 announcementBtn.addEventListener("click", () => {
   announcementModal.classList.remove("hidden");
+  markSeen("mq_seen_announcements", announcementDot);
 });
 
 // Close popup when clicking the X button
@@ -100,7 +130,7 @@ const dayCounterPanel = document.getElementById("daycounter-panel");
 
 // The Day Counter is locked until the contest starts.
 // Flip this to true (or remove the `disabled` attribute in index.html) to enable it.
-const DAYCOUNTER_ENABLED = false;
+const DAYCOUNTER_ENABLED = true;
 dayCounterBtn.disabled = !DAYCOUNTER_ENABLED;
 
 // 1. Toggle panel open/close when clicking the Day Counter clock button
@@ -108,6 +138,9 @@ dayCounterBtn.addEventListener("click", (e) => {
   if (dayCounterBtn.disabled) return;
   e.stopPropagation(); // Prevents immediate closing
   dayCounterPanel.classList.toggle("hidden");
+  if (!dayCounterPanel.classList.contains("hidden")) {
+    markSeen("mq_seen_daycounter", dayCounterDot);
+  }
 });
 
 // Close when clicking anywhere else on the screen
@@ -119,10 +152,10 @@ document.addEventListener("click", (e) => {
 
 // 2. Countdown Controller (Set to null for 00:00:00 now; add a date string later!)
 // Example for later: const TARGET_CONTEST_TIME = "2026-12-14T10:00:00";
-const TARGET_CONTEST_TIME = null; 
-const CURRENT_DAY_TEXT = "DAY 1"; // Easily change to "DAY 2", "DAY 3", etc.
+const TARGET_CONTEST_TIME = "2026-12-13T15:00:00+05:30"; // Registration deadline (Sunday, 3:00 PM IST)
+const CURRENT_DAY_TEXT = "REGISTRATION<br>ENDS IN"; // Easily change to "DAY 2", "DAY 3", etc.
 
-document.getElementById("day-label").textContent = CURRENT_DAY_TEXT;
+document.getElementById("day-label").innerHTML = CURRENT_DAY_TEXT;
 
 function updateCountdown() {
   const hoursEl = document.getElementById("cd-hours");
@@ -167,6 +200,7 @@ const closeRulebookBtn = document.getElementById("close-rulebook");
 // Open Rulebook popup when book button is clicked
 rulebookBtn.addEventListener("click", () => {
   rulebookModal.classList.remove("hidden");
+  markSeen("mq_seen_rulebook", rulebookDot);
 });
 
 // Close Rulebook popup when clicking the X image button
@@ -188,6 +222,51 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+/* Event notification banner */
+const eventBanner = document.getElementById("event-banner");
+const eventBannerMessage = document.getElementById("event-banner-message");
+const eventBannerFill = document.getElementById("event-banner-progress-fill");
+
+function getCurrentEventMessage() {
+  const now = Date.now();
+  const target = new Date(TARGET_CONTEST_TIME).getTime();
+  const diffMs = Math.max(0, target - now);
+  const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+
+  if (diffMs <= 0) {
+    return "REGISTRATION HAS ENDED";
+  }
+  if (totalHours <= 1) {
+    return "REGISTRATION ENDS IN APPROXIMATELY 1 HOUR";
+  }
+  return `REGISTRATION ENDS IN APPROXIMATELY ${totalHours} HOURS`;
+}
+
+function showEventBanner() {
+  if (!eventBanner || !eventBannerMessage || !eventBannerFill) return;
+
+  eventBannerMessage.textContent = getCurrentEventMessage();
+  eventBanner.classList.remove("hidden", "fade-out");
+  eventBannerFill.style.transition = "none";
+  eventBannerFill.style.width = "0%";
+
+  // Fill bar left-to-right over 7 seconds, then dismiss
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      eventBannerFill.style.transition = "width 7s linear";
+      eventBannerFill.style.width = "100%";
+    });
+  });
+
+  window.setTimeout(() => {
+    eventBanner.classList.add("fade-out");
+    window.setTimeout(() => {
+      eventBanner.classList.add("hidden");
+      eventBanner.classList.remove("fade-out");
+    }, 350);
+  }, 7000);
+}
+
 /* Loading Screen */
 const loadingScreen = document.getElementById("loading-screen");
 
@@ -203,6 +282,7 @@ if (loadingScreen) {
 
     loadingScreen.classList.add("hidden");
     window.setTimeout(() => loadingScreen.remove(), FADE_MS);
+    showEventBanner();
   }
 
   function finishLoading() {
@@ -220,6 +300,9 @@ if (loadingScreen) {
 
   // Safety net: never let the splash screen get stuck on screen
   window.setTimeout(hideLoadingScreen, 5000);
+} else {
+  // If loading screen is missing, still show the banner on load
+  window.addEventListener("load", showEventBanner, { once: true });
 }
 
 /* Stagger the tree bulbs so they twinkle independently instead of in unison */

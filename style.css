@@ -6,6 +6,13 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: "VCR OSD Mono";
+  src: url("./VCR_OSD_MONO_1.001.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
 /* Width reserved for the right-hand side button column (set by the widest button) */
 :root {
   --side-col-width: 120px;
@@ -77,8 +84,9 @@
 
 /*Logo Placment*/
 #header {
-  position: sticky;
+  position: absolute;
   top: 0;
+  left: 0;
   z-index: 100;
   width: 100%;
   height: 8rem;
@@ -147,6 +155,10 @@
   .club-logo {
     height: 5rem;
     width: auto;
+  }
+
+  .hero-section {
+    padding-top: 13rem;
   }
 
   .hero-tree {
@@ -219,7 +231,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0.5rem;
+  padding: 8.5rem 0.5rem 0.5rem;
   box-sizing: border-box;
   overflow: visible;
 }
@@ -237,6 +249,7 @@ body {
 }
 
 .side-icon-btn {
+  position: relative;
   background: transparent;
   border: none;
   padding: 0;
@@ -245,6 +258,25 @@ body {
   justify-content: center;
   align-items: center;
   transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #e02424;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-sizing: content-box;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.notif-dot.hidden {
+  display: none;
 }
 
 .side-icon-btn img {
@@ -309,10 +341,12 @@ body {
   justify-content: center;
   align-items: center;
   font-family: "Minecraft", monospace;
-  font-size: 1.66rem;
+  font-size: 1.12rem;
   font-weight: 600;
   color: #1a1105;
-  white-space: nowrap;
+  text-align: center;
+  line-height: 1.3;
+  padding: 0 0.4rem;
 }
 
 /* Bottom Half: Centered inside the tan box */
@@ -337,9 +371,16 @@ body {
 
 .timer-boxes {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: 0.55rem;
+}
+
+.time-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
 }
 
 .time-box {
@@ -356,6 +397,15 @@ body {
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
 }
 
+.time-label {
+  font-family: "Minecraft", monospace;
+  font-size: 0.72rem;
+  color: #1a1105;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
 /* Proportional fallback only when screen width is narrower than 540px (e.g., 416px phone) */
 @media (max-width: 540px) {
   .daycounter-bg-container {
@@ -370,7 +420,7 @@ body {
   }
 
   .day-top {
-    font-size: 1.75rem;
+    font-size: 1.15rem;
   }
 
   .countdown-caption {
@@ -380,6 +430,10 @@ body {
   .time-box {
     font-size: 1.3rem;
     padding: 0.45rem 0.6rem;
+  }
+
+  .time-label {
+    font-size: 0.8rem;
   }
 }
 /* Rulebook Parchment Scroll Container */
@@ -445,13 +499,15 @@ body {
   flex: 1;
   overflow-y: auto;
   padding-right: 0.5rem;
-  font-family: "Inter", sans-serif;
-  font-size: 1.2rem;
-  line-height: 1.55;
+  font-family: "VCR OSD Mono", monospace;
+  font-size: 1.08rem;
+  line-height: 1.6;
   color: #1a1105;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  scrollbar-color: #1a1105 transparent;
+  scrollbar-width: thin;
 }
 
 /* Custom Candy-Cane Style List Items */
@@ -461,22 +517,30 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.75rem;
 }
 
 .rules-list li {
   position: relative;
-  padding-left: 1.6rem;
+  padding-left: 2.6rem;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
 }
 
-/* Candy-cane hook bullet matching your Figma mockup */
+/* Candy-cane bullet icon */
 .rules-list li::before {
-  content: "🍬"; /* Or replace with background-image: url("./Images&Icons/CandyCaneIcon.png") if exported */
+  content: "";
   position: absolute;
   left: 0;
-  top: 0;
-  font-size: 0.95rem;
-  filter: sepia(1) saturate(3) hue-rotate(-35deg) brightness(0.45); /* Dark brown-gold ink tint */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  background-image: url("./Images&Icons/Bulletin_CandyCane.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 /* Right-aligned "-Coders Forum Team" signature */
@@ -511,12 +575,22 @@ body {
   }
 
   .rulebook-content {
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.4;
   }
 
   .rules-list {
     gap: 0.55rem;
+  }
+
+  .rules-list li {
+    padding-left: 2rem;
+    min-height: 24px;
+  }
+
+  .rules-list li::before {
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -658,11 +732,30 @@ body {
   flex: 1;
   overflow-y: auto;
   padding-right: 0.4rem;
-  font-family: "Inter", sans-serif;
-  font-weight: 700;
+  font-family: "VCR OSD Mono", monospace;
+  font-weight: 400;
   font-size: clamp(0.85rem, 1.4vw, 1.05rem);
   line-height: 1.6;
   color: #1a1105;
+  scrollbar-color: #1a1105 transparent;
+  scrollbar-width: auto;
+}
+
+.board-content::-webkit-scrollbar,
+.rulebook-content::-webkit-scrollbar {
+  width: 14px;
+}
+
+.board-content::-webkit-scrollbar-track,
+.rulebook-content::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 18px 0;
+}
+
+.board-content::-webkit-scrollbar-thumb,
+.rulebook-content::-webkit-scrollbar-thumb {
+  background: #1a1105;
+  border-radius: 8px;
 }
 
 .announcement-title {
@@ -759,7 +852,7 @@ body {
 /* Rectangular track that holds the candy-stripe fill */
 .loading-bar {
   width: clamp(260px, 50vw, 520px);
-  height: 22px;
+  height: 14px;
   border: 2px solid #d62828;
   border-radius: 2px;
   background-color: #ffffff;
@@ -773,11 +866,11 @@ body {
   background-image: repeating-linear-gradient(
     45deg,
     #d62828 0,
-    #d62828 12px,
-    #ffffff 12px,
-    #ffffff 24px
+    #d62828 10px,
+    #ffffff 10px,
+    #ffffff 20px
   );
-  background-size: 34px 34px; /* 24px period projected at 45deg ≈ 34px */
+  background-size: 28px 28px; /* 20px period projected at 45deg ≈ 28px */
   animation:
     candy-fill 1.2s ease-out forwards,
     candy-scroll 0.6s linear infinite;
@@ -790,7 +883,7 @@ body {
 
 @keyframes candy-scroll {
   from { background-position: 0 0; }
-  to { background-position: 34px 0; }
+  to { background-position: 28px 0; }
 }
 
 .loading-text {
@@ -912,6 +1005,107 @@ body {
   animation: bulb-twinkle 4s ease-in-out infinite;
 }
 
+/* ===== Event notification banner ===== */
+.event-banner {
+  position: absolute;
+  top: 1.5rem;
+  left: 21rem;
+  right: calc(1.5rem + var(--side-col-width) + 1rem);
+  width: auto;
+  transform: none;
+  z-index: 1500;
+  background: linear-gradient(180deg, rgba(18, 52, 38, 0.97), rgba(10, 36, 26, 0.97));
+  border: 2px solid #d62828;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(47, 158, 95, 0.35);
+  padding: 0.8rem 1rem 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.event-banner.hidden {
+  display: none;
+}
+
+.event-banner.fade-out {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.event-banner-text {
+  margin: 0 0 0.65rem 0;
+  text-align: center;
+  font-family: "Minecraft", monospace;
+  font-size: clamp(0.62rem, 1.15vw, 0.95rem);
+  line-height: 1.5;
+  color: #f6ecd2;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.event-banner-label {
+  color: #ff6b6b;
+  margin-right: 0.35rem;
+}
+
+.event-banner-progress {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.55rem;
+}
+
+.event-banner-progress-fill {
+  width: 0%;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #d62828 0,
+    #d62828 10px,
+    #ffffff 10px,
+    #ffffff 20px,
+    #1f8f52 20px,
+    #1f8f52 30px,
+    #ffffff 30px,
+    #ffffff 40px
+  );
+  background-size: 57px 57px;
+  border-radius: 999px;
+  transition: width 0.1s linear;
+  animation: banner-candy-scroll 0.8s linear infinite;
+}
+
+@keyframes banner-candy-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 57px 0; }
+}
+
+@media (max-width: 1100px) {
+  .event-banner {
+    top: 8.5rem;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+}
+
+@media (max-width: 450px) {
+  .event-banner {
+    top: 13.5rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    padding: 0.7rem 0.75rem 0;
+  }
+
+  .event-banner-text {
+    font-size: 0.58rem;
+    line-height: 1.6;
+  }
+}
+
 /* ===== Register button sheen ===== */
 .register-btn::after {
   content: "";
@@ -955,7 +1149,8 @@ body {
   .bulb,
   .stars,
   .shooting-star,
-  .register-btn::after {
+  .register-btn::after,
+  .event-banner-progress-fill {
     animation: none !important;
   }
 }
