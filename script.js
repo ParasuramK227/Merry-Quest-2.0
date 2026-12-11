@@ -226,3 +226,64 @@ if (loadingScreen) {
 document.querySelectorAll(".bulb").forEach((bulb, index) => {
   bulb.style.animationDelay = `-${(index * 0.27).toFixed(2)}s`;
 });
+
+/* Hide Netlify-injected HUD/badge ("Powered by Netlify") */
+(() => {
+  const hideStyle = document.createElement("style");
+  hideStyle.textContent = `
+    netlify-hud,
+    [data-netlify-hud],
+    [id^="netlify"],
+    [class*="netlify"],
+    iframe[src*=".netlify/"] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  `;
+  document.head.appendChild(hideStyle);
+
+  const isNetlifyNode = (el) => {
+    if (!(el instanceof Element)) return false;
+    const tag = el.tagName.toLowerCase();
+    if (tag.startsWith("netlify")) return true;
+    if (tag === "script" && (el.getAttribute("src") || "").includes("/.netlify/scripts/hud")) return true;
+    if ((el.id || "").toLowerCase().startsWith("netlify")) return true;
+    const cls = typeof el.className === "string" ? el.className.toLowerCase() : "";
+    if (cls.includes("netlify")) return true;
+    const src = (el.getAttribute("src") || "").toLowerCase();
+    if (src.includes("/.netlify/")) return true;
+    return false;
+  };
+
+  const removeNetlifyNodes = () => {
+    document
+      .querySelectorAll('script[src*="/.netlify/scripts/hud"], [id^="netlify"], [class*="netlify"], [src*="/.netlify/"]')
+      .forEach((el) => el.remove());
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.tagName.toLowerCase().startsWith("netlify")) el.remove();
+    });
+  };
+
+  removeNetlifyNodes();
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (!(node instanceof Element)) continue;
+        if (isNetlifyNode(node)) {
+          node.remove();
+          continue;
+        }
+        node.querySelectorAll?.('script[src*="/.netlify/scripts/hud"], [id^="netlify"], [class*="netlify"], [src*="/.netlify/"]')
+          .forEach((el) => el.remove());
+        node.querySelectorAll?.("*").forEach((el) => {
+          if (el.tagName.toLowerCase().startsWith("netlify")) el.remove();
+        });
+      }
+    }
+  });
+
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("load", () => window.setTimeout(() => observer.disconnect(), 8000));
+})();
