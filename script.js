@@ -92,7 +92,7 @@ const announcementDot = document.getElementById("announcement-dot");
 
 syncNotifDot("mq_seen_rulebook", rulebookDot);
 syncNotifDot("mq_seen_colorcodes_v1", colorcodesDot);
-syncNotifDot("mq_seen_announcements_v2", announcementDot);
+syncNotifDot("mq_seen_announcements_v3", announcementDot);
 
 /*Announcment Button */
 const announcementBtn = document.getElementById("announcement-btn");
@@ -102,7 +102,7 @@ const closeAnnouncementBtn = document.getElementById("close-announcement");
 // Open popup when bell/announcement button is clicked
 announcementBtn.addEventListener("click", () => {
   announcementModal.classList.remove("hidden");
-  markSeen("mq_seen_announcements_v2", announcementDot);
+  markSeen("mq_seen_announcements_v3", announcementDot);
 });
 
 // Close popup when clicking the X button
@@ -224,30 +224,33 @@ const colorcodesBtn = document.getElementById("colorcodes-btn");
 const colorcodesModal = document.getElementById("colorcodes-modal");
 const closeColorcodesBtn = document.getElementById("close-colorcodes");
 
-// Open Color Codes popup when button is clicked
-colorcodesBtn.addEventListener("click", () => {
-  colorcodesModal.classList.remove("hidden");
-  markSeen("mq_seen_colorcodes_v1", colorcodesDot);
-});
+// Guard so a missing modal/button can never block the rest of the script
+if (colorcodesBtn && colorcodesModal && closeColorcodesBtn) {
+  // Open Color Codes popup when button is clicked
+  colorcodesBtn.addEventListener("click", () => {
+    colorcodesModal.classList.remove("hidden");
+    markSeen("mq_seen_colorcodes_v1", colorcodesDot);
+  });
 
-// Close Color Codes popup when clicking the X image button
-closeColorcodesBtn.addEventListener("click", () => {
-  colorcodesModal.classList.add("hidden");
-});
-
-// Close Color Codes popup when clicking outside the board
-colorcodesModal.addEventListener("click", (event) => {
-  if (event.target === colorcodesModal) {
+  // Close Color Codes popup when clicking the X image button
+  closeColorcodesBtn.addEventListener("click", () => {
     colorcodesModal.classList.add("hidden");
-  }
-});
+  });
 
-// Close Color Codes popup when pressing Escape key
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !colorcodesModal.classList.contains("hidden")) {
-    colorcodesModal.classList.add("hidden");
-  }
-});
+  // Close Color Codes popup when clicking outside the board
+  colorcodesModal.addEventListener("click", (event) => {
+    if (event.target === colorcodesModal) {
+      colorcodesModal.classList.add("hidden");
+    }
+  });
+
+  // Close Color Codes popup when pressing Escape key
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !colorcodesModal.classList.contains("hidden")) {
+      colorcodesModal.classList.add("hidden");
+    }
+  });
+}
 
 /* Color Codes list rendering */
 const COLOR_CODES_FALLBACK = {
