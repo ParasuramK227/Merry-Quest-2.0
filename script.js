@@ -86,13 +86,11 @@ function syncNotifDot(key, dotEl) {
   }
 }
 
-const dayCounterDot = document.getElementById("daycounter-dot");
 const rulebookDot = document.getElementById("rulebook-dot");
 const announcementDot = document.getElementById("announcement-dot");
 
-syncNotifDot("mq_seen_daycounter", dayCounterDot);
 syncNotifDot("mq_seen_rulebook", rulebookDot);
-syncNotifDot("mq_seen_announcements", announcementDot);
+syncNotifDot("mq_seen_announcements_v2", announcementDot);
 
 /*Announcment Button */
 const announcementBtn = document.getElementById("announcement-btn");
@@ -102,7 +100,7 @@ const closeAnnouncementBtn = document.getElementById("close-announcement");
 // Open popup when bell/announcement button is clicked
 announcementBtn.addEventListener("click", () => {
   announcementModal.classList.remove("hidden");
-  markSeen("mq_seen_announcements", announcementDot);
+  markSeen("mq_seen_announcements_v2", announcementDot);
 });
 
 // Close popup when clicking the X button
@@ -130,7 +128,7 @@ const dayCounterPanel = document.getElementById("daycounter-panel");
 
 // The Day Counter is locked until the contest starts.
 // Flip this to true (or remove the `disabled` attribute in index.html) to enable it.
-const DAYCOUNTER_ENABLED = true;
+const DAYCOUNTER_ENABLED = false;
 dayCounterBtn.disabled = !DAYCOUNTER_ENABLED;
 
 // 1. Toggle panel open/close when clicking the Day Counter clock button
@@ -138,9 +136,6 @@ dayCounterBtn.addEventListener("click", (e) => {
   if (dayCounterBtn.disabled) return;
   e.stopPropagation(); // Prevents immediate closing
   dayCounterPanel.classList.toggle("hidden");
-  if (!dayCounterPanel.classList.contains("hidden")) {
-    markSeen("mq_seen_daycounter", dayCounterDot);
-  }
 });
 
 // Close when clicking anywhere else on the screen
@@ -228,18 +223,7 @@ const eventBannerMessage = document.getElementById("event-banner-message");
 const eventBannerFill = document.getElementById("event-banner-progress-fill");
 
 function getCurrentEventMessage() {
-  const now = Date.now();
-  const target = new Date(TARGET_CONTEST_TIME).getTime();
-  const diffMs = Math.max(0, target - now);
-  const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
-
-  if (diffMs <= 0) {
-    return "REGISTRATION HAS ENDED";
-  }
-  if (totalHours <= 1) {
-    return "REGISTRATION ENDS IN APPROXIMATELY 1 HOUR";
-  }
-  return `REGISTRATION ENDS IN APPROXIMATELY ${totalHours} HOURS`;
+  return "REGISTRATIONS CLOSED - KINDLY AWAIT FURTHER ANNOUNCEMENTS";
 }
 
 function showEventBanner() {

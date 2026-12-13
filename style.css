@@ -299,7 +299,7 @@ body {
 .side-icon-btn:disabled {
   cursor: not-allowed;
   filter: grayscale(1);
-  opacity: 0.5;
+  opacity: 0.75;
 }
 
 .side-icon-btn:disabled:hover,
@@ -739,6 +739,15 @@ body {
   color: #1a1105;
   scrollbar-color: #1a1105 transparent;
   scrollbar-width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-content .announcement-item {
+  text-align: left;
+  max-width: 100%;
+  transform: translateY(-12px);
 }
 
 .board-content::-webkit-scrollbar,
@@ -767,6 +776,15 @@ body {
 
 .announcement-text {
   margin: 0;
+}
+
+/* Announcement date line */
+.announcement-date {
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 0.5rem;
 }
 
 
@@ -816,6 +834,24 @@ body {
 
 .register-btn:active {
   transform: scale(0.98);
+}
+
+/* Disabled / closed registration state */
+.register-link.disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.register-link.disabled .register-btn {
+  filter: grayscale(1);
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.register-link.disabled .register-btn:hover,
+.register-link.disabled .register-btn:active {
+  transform: none;
+  filter: grayscale(1);
 }
 
 /* ===== Loading Screen ===== */
