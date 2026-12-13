@@ -77,6 +77,11 @@
         <img src="./Images&Icons/RulebookButton.png" alt="Rulebook">
       </button>
 
+      <button type="button" class="side-icon-btn" id="colorcodes-btn" title="Color Codes">
+        <span class="notif-dot" id="colorcodes-dot" aria-hidden="true"></span>
+        <img src="./Images&Icons/ColorCodes_Button.png" alt="Color Codes">
+      </button>
+
       <button type="button" class="side-icon-btn" id="announcement-btn" title="Announcements">
         <span class="notif-dot" id="announcement-dot" aria-hidden="true"></span>
         <img src="./Images&Icons/AnnouncementsButton.png" alt="Announcements">
@@ -200,6 +205,25 @@
       <p class="rulebook-signature">-Coders Forum Team</p>
     </div>
 
+  </div>
+</div>
+
+<!-- Color Codes Popup Modal -->
+<div id="colorcodes-modal" class="modal-overlay hidden">
+  <div class="colorcodes-bg-container">
+    <button type="button" id="close-colorcodes" class="rulebook-close-btn colorcodes-close-btn" title="Close">
+      <img src="./Images&Icons/RuleBook_CloseIcon.png" alt="Close Color Codes">
+    </button>
+
+    <h2 class="colorcodes-title">COLOR CODES</h2>
+
+    <div class="colorcodes-content">
+      <div class="colorcodes-header" aria-hidden="true">
+        <span>Team Name</span>
+        <span>Bulb Color</span>
+      </div>
+      <div id="colorcodes-list" class="colorcodes-list" aria-live="polite"></div>
+    </div>
   </div>
 </div>
 

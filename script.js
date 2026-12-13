@@ -87,9 +87,11 @@ function syncNotifDot(key, dotEl) {
 }
 
 const rulebookDot = document.getElementById("rulebook-dot");
+const colorcodesDot = document.getElementById("colorcodes-dot");
 const announcementDot = document.getElementById("announcement-dot");
 
 syncNotifDot("mq_seen_rulebook", rulebookDot);
+syncNotifDot("mq_seen_colorcodes_v1", colorcodesDot);
 syncNotifDot("mq_seen_announcements_v2", announcementDot);
 
 /*Announcment Button */
@@ -217,13 +219,101 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+/* Color Codes Button */
+const colorcodesBtn = document.getElementById("colorcodes-btn");
+const colorcodesModal = document.getElementById("colorcodes-modal");
+const closeColorcodesBtn = document.getElementById("close-colorcodes");
+
+// Open Color Codes popup when button is clicked
+colorcodesBtn.addEventListener("click", () => {
+  colorcodesModal.classList.remove("hidden");
+  markSeen("mq_seen_colorcodes_v1", colorcodesDot);
+});
+
+// Close Color Codes popup when clicking the X image button
+closeColorcodesBtn.addEventListener("click", () => {
+  colorcodesModal.classList.add("hidden");
+});
+
+// Close Color Codes popup when clicking outside the board
+colorcodesModal.addEventListener("click", (event) => {
+  if (event.target === colorcodesModal) {
+    colorcodesModal.classList.add("hidden");
+  }
+});
+
+// Close Color Codes popup when pressing Escape key
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !colorcodesModal.classList.contains("hidden")) {
+    colorcodesModal.classList.add("hidden");
+  }
+});
+
+/* Color Codes list rendering */
+const COLOR_CODES_FALLBACK = {
+  "Ho-ho biggies": "#FF3030",
+  "Codite": "#FF8C00",
+  "Questmas crew": "#FF477E",
+  "Fourmula": "#55C900",
+  "Quardrax": "#008C45",
+  "The Sin Archbishops": "#FF5722",
+  "Merry Commit": "#00BFEF",
+  "while(True)Warriors": "#2455E8",
+  "Polaris Cipher": "#6336C9",
+  "Code Blooded": "#A020D0",
+  "Doomsday": "#E600A9",
+  "Quantum hacks": "#F5F7FF"
+};
+
+function renderColorCodes(colorCodes) {
+  const list = document.getElementById("colorcodes-list");
+  if (!list || !colorCodes) return;
+
+  list.textContent = "";
+
+  Object.entries(colorCodes).forEach(([team, hex]) => {
+    const row = document.createElement("div");
+    row.className = "colorcode-row";
+
+    const name = document.createElement("span");
+    name.className = "colorcode-name";
+    name.textContent = team.trim();
+
+    const code = document.createElement("span");
+    code.className = "colorcode-hex";
+    code.textContent = `: ${hex}`;
+
+    const swatch = document.createElement("span");
+    swatch.className = "colorcode-swatch";
+    swatch.style.backgroundColor = hex;
+    swatch.setAttribute("aria-hidden", "true");
+
+    row.append(name, code, swatch);
+    list.appendChild(row);
+  });
+}
+
+async function loadColorCodes() {
+  try {
+    const response = await fetch("./ColorCodes.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not load ColorCodes.json");
+    const data = await response.json();
+    renderColorCodes(data);
+  } catch (error) {
+    // Fallback keeps the board working when opened via file:// without a server
+    renderColorCodes(COLOR_CODES_FALLBACK);
+  }
+}
+
+loadColorCodes();
+
 /* Event notification banner */
 const eventBanner = document.getElementById("event-banner");
 const eventBannerMessage = document.getElementById("event-banner-message");
 const eventBannerFill = document.getElementById("event-banner-progress-fill");
 
 function getCurrentEventMessage() {
-  return "REGISTRATIONS CLOSED - KINDLY AWAIT FURTHER ANNOUNCEMENTS";
+  return "COLOR CODES HAVE BEEN ASSIGNED FOR REGISTERED TEAMS";
 }
 
 function showEventBanner() {

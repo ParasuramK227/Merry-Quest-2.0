@@ -594,6 +594,211 @@ body {
   }
 }
 
+/* ===== Color Codes Board ===== */
+.colorcodes-bg-container {
+  position: relative;
+  width: min(760px, 96vw, 71vh);
+  max-height: 88vh;
+  aspect-ratio: 894 / 1101;
+  height: auto;
+  box-sizing: border-box;
+  padding: 8% 7% 10%;
+  overflow: hidden;
+  background-image: url("./Images&Icons/ColorCodes_Board.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  color: #1a1105;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65));
+  animation: popIn 0.25s ease-out;
+}
+
+.colorcodes-close-btn {
+  top: 4%;
+  right: 6%;
+}
+
+.colorcodes-close-btn img {
+  width: clamp(28px, 4.2vw, 42px);
+}
+
+/* Standalone heading pinned to the board's top-left corner */
+.colorcodes-title {
+  position: absolute;
+  top: 8%;
+  left: 9%;
+  margin: 0;
+  text-align: left;
+  font-family: "Minecraft", monospace;
+  font-size: clamp(0.9rem, 1.7vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #1a1105;
+}
+
+/* Gap below the title, then the rows fill the rest of the board */
+.colorcodes-content {
+  flex: 1;
+  min-height: 0;
+  margin-top: clamp(2rem, 3.2vh, 2.6rem);
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  --name-col: 20ch;
+  text-align: left;
+  font-family: "VCR OSD Mono", monospace;
+  font-size: clamp(0.78rem, 1.35vw, 1rem);
+  line-height: 1.35;
+  color: #1a1105;
+}
+
+.colorcodes-content p {
+  margin: 0;
+}
+
+/* Column labels */
+.colorcodes-header {
+  display: grid;
+  grid-template-columns: var(--name-col) minmax(max-content, 1fr) max-content;
+  align-items: center;
+  column-gap: 0.5ch;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(26, 17, 5, 0.35);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.colorcodes-header span:last-child {
+  grid-column: 2 / 4;
+  justify-self: end;
+}
+
+/* Rows are distributed evenly from top to bottom, no scrolling */
+.colorcodes-list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: var(--name-col) minmax(max-content, 1fr) max-content;
+  align-content: space-between;
+  column-gap: 0.5ch;
+  row-gap: 0.2rem;
+}
+
+.colorcode-row {
+  display: contents;
+}
+
+.colorcode-name {
+  white-space: nowrap;
+}
+
+.colorcode-hex {
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  justify-self: end;
+}
+
+.colorcode-swatch {
+  flex: 0 0 auto;
+  width: clamp(0.85rem, 1.6vw, 1.05rem);
+  height: clamp(0.85rem, 1.6vw, 1.05rem);
+  border: 1px solid rgba(26, 17, 5, 0.6);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* Responsive adjustment for small phones */
+@media (max-width: 500px) {
+  .colorcodes-bg-container {
+    width: min(96vw, 71vh);
+    padding: 8% 7% 10%;
+  }
+
+  .colorcodes-close-btn {
+    top: 3.5%;
+    right: 6%;
+  }
+
+  .colorcodes-close-btn img {
+    width: 28px;
+  }
+
+  .colorcodes-title {
+    top: 8%;
+    left: 9%;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+  }
+
+  .colorcodes-content {
+    margin-top: 1.6rem;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    overflow-y: auto;
+    padding-right: 0.3rem;
+    scrollbar-width: thin;
+    scrollbar-color: #1a1105 transparent;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .colorcodes-list {
+    gap: 0.15rem;
+  }
+
+  .colorcode-swatch {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+}
+
+/* Keep long team names on one line on narrow phones */
+@media (max-width: 380px) {
+  .colorcodes-content {
+    font-size: 0.7rem;
+  }
+
+  .colorcode-swatch {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+}
+
+/* Keep every row visible on very short screens (e.g. landscape phones) */
+@media (max-height: 560px) {
+  .colorcodes-bg-container {
+    padding: 6% 6% 8%;
+  }
+
+  .colorcodes-title {
+    top: 6%;
+    left: 8%;
+    font-size: 0.82rem;
+  }
+
+  .colorcodes-content {
+    margin-top: 1.2rem;
+    font-size: 0.7rem;
+    line-height: 1.25;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: #1a1105 transparent;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .colorcodes-list {
+    gap: 0.1rem;
+  }
+
+  .colorcode-swatch {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+}
 
 /* Stacks the tree on top and the button directly underneath */
 .center-stage {
