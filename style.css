@@ -628,9 +628,10 @@ body {
 .colorcodes-title {
   position: absolute;
   top: 8%;
-  left: 9%;
+  left: 50%;
+  transform: translateX(-50%);
   margin: 0;
-  text-align: left;
+  text-align: center;
   font-family: "Minecraft", monospace;
   font-size: clamp(0.9rem, 1.7vw, 1.2rem);
   font-weight: 600;
@@ -727,7 +728,6 @@ body {
 
   .colorcodes-title {
     top: 8%;
-    left: 9%;
     font-size: 0.9rem;
     letter-spacing: 0.5px;
   }
@@ -774,7 +774,6 @@ body {
 
   .colorcodes-title {
     top: 6%;
-    left: 8%;
     font-size: 0.82rem;
   }
 
