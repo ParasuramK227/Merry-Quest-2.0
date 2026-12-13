@@ -713,7 +713,7 @@ body {
 @media (max-width: 500px) {
   .colorcodes-bg-container {
     width: min(96vw, 71vh);
-    padding: 8% 7% 10%;
+    padding: 8% 9% 10%;
   }
 
   .colorcodes-close-btn {
@@ -769,7 +769,7 @@ body {
 /* Keep every row visible on very short screens (e.g. landscape phones) */
 @media (max-height: 560px) {
   .colorcodes-bg-container {
-    padding: 6% 6% 8%;
+    padding: 6% 8% 8%;
   }
 
   .colorcodes-title {
